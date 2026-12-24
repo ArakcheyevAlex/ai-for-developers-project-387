@@ -1,0 +1,16 @@
+{
+  "bootstrap-sha": "679f1582d4aa980f18e922bc454dd4b180ccfe7a",
+  "packages": {
+    ".": {
+      "release-type": "python",
+      "include-component-in-tag": false,
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "uv.lock",
+          "jsonpath": "$.package[?(@.name.value=='call-calendar')].version"
+        }
+      ]
+    }
+  }
+}

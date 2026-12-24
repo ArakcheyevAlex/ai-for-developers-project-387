@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Выберите удобное время для звонка</h1>
+    <p>Запишитесь на встречу без регистрации. Выберите тему разговора и свободное время в календаре.</p>
+    <a class="action" href="{{ url_for('meetings') }}">Записаться на звонок</a>
+  </div>
+  <svg viewBox="0 0 400 320" aria-hidden="true">
+    <circle cx="200" cy="160" r="152" fill="#e1edff"/>
+    <g transform="rotate(-8 200 160)">
+      <rect x="69" y="65" width="270" height="219" rx="24" fill="#aecbff"/>
+      <rect x="62" y="53" width="270" height="219" rx="24" fill="white"/>
+      <path d="M62 112V77Q62 53 86 53H308Q332 53 332 77V112Z" fill="#2154da"/>
+      <path d="M118 36v40M276 36v40" stroke="#142342" stroke-width="16" stroke-linecap="round"/>
+      <path d="M108 150h180M108 190h180M108 230h180" stroke="#dbe6f8"
+            stroke-width="22" stroke-linecap="round" stroke-dasharray="0 45"/>
+      <rect x="180" y="172" width="36" height="36" rx="10" fill="#2154da"/>
+    </g>
+    <circle cx="316" cy="236" r="54" fill="#96f1c7" stroke="white" stroke-width="7"/>
+    <path d="M294 236l15 15 29-32" fill="none" stroke="#142342" stroke-width="9"
+          stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
+</section>
+<ol>
+  <li><strong>Выберите тип встречи</strong>Сравните темы и длительность звонков.</li>
+  <li><strong>Найдите время</strong>Посмотрите свободные часы на ближайшие 14 дней.</li>
+  <li><strong>Подтвердите запись</strong>Проверьте дату и время и закрепите их за собой.</li>
+</ol>
+{% endblock %}

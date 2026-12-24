@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Предстоящие встречи · {{ super() }}{% endblock %}
+{% block content %}
+<section class="schedule">
+  <a href="/admin/meetings">← Типы встреч</a>
+  <h1>Предстоящие встречи</h1>
+  {% if items is none %}
+    <p role="alert">Не удалось загрузить встречи</p>
+    <a class="action" href="/admin/bookings">Попробовать снова</a>
+  {% elif items %}
+    <p>Время московское (UTC+3)</p>
+    {% for booking in items %}
+    <article>
+      <h2>{{ booking.start.strftime('%d.%m.%Y · %H:%M') }}–{{ booking.end.strftime('%H:%M') }}</h2>
+      <strong>{{ booking.meeting_type_name }}</strong>
+      <p>{{ booking.guest_name }} · {{ booking.guest_email }}</p>
+    </article>
+    {% endfor %}
+  {% else %}
+    <p>Предстоящих встреч нет</p>
+  {% endif %}
+</section>
+{% endblock %}

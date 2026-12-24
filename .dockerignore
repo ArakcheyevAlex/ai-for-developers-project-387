@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!uv.lock
+!app/
+!generated/
+generated/*
+!generated/sdk/
+**/__pycache__/
+**/*.db*

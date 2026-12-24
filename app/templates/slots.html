@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Выбор времени · {{ super() }}{% endblock %}
+{% block content %}
+<section class="schedule">
+  <a href="/meetings">← К списку встреч</a>
+  {% if missing %}
+  <h1>Тип встречи не найден</h1>
+  {% elif available is none %}
+  <h1>Не удалось загрузить расписание</h1>
+  <a class="action" href="{{ request.url.path }}">Попробовать снова</a>
+  {% else %}
+  <h1>{{ meeting.name }}</h1>
+  <p>{{ meeting.duration_minutes }} мин · Время московское (UTC+3)</p>
+  {% if message %}<p role="alert">{{ message }}</p>{% endif %}
+  {% if chosen %}
+  <h2>{{ chosen.start.strftime('%d.%m.%Y') }} · {{ chosen.start.strftime('%H:%M') }}–{{ chosen.end.strftime('%H:%M') }}</h2>
+  <p>Время выбрано. Слот пока не забронирован.</p>
+  {% elif requested and not message %}
+  <p role="alert">Это время больше недоступно</p>
+  {% endif %}
+  {% if chosen or values %}
+  <form id="guest" method="post" action="{{ request.url.path }}">
+    <p>Учебный календарь. Имя и email видны всем посетителям. Используйте вымышленные данные.</p>
+    <label>Имя <input name="guest_name" autocomplete="name" required
+      value="{{ values.guest_name if values else '' }}"></label>
+    {% if errors.guest_name %}<span role="alert">{{ errors.guest_name }}</span>{% endif %}
+    <label>Email <input type="email" name="guest_email" autocomplete="email" required
+      value="{{ values.guest_email if values else '' }}"></label>
+    {% if errors.guest_email %}<span role="alert">{{ errors.guest_email }}</span>{% endif %}
+    {% if chosen %}
+    <input type="hidden" name="start" value="{{ chosen.start.isoformat() }}">
+    <button class="action" type="submit">Подтвердить запись</button>
+    <button type="submit" name="select_time" value="" formnovalidate>Выбрать другое время</button>
+    {% endif %}
+  </form>
+  {% endif %}
+  {% if not chosen %}
+  {% if values %}<h2>Выберите другое время</h2>{% endif %}
+  {% for day, slots in days.items() %}
+  <article>
+    <h2>{{ day.strftime('%d.%m.%Y') }}</h2>
+    <div class="times">
+      {% for slot in slots %}
+      {% if values %}
+      <button form="guest" name="select_time" value="{{ slot.start.isoformat() }}"
+              formnovalidate>{{ slot.start.strftime('%H:%M') }}</button>
+      {% else %}
+      <a href="{{ request.url.path }}?start={{ slot.start.isoformat() | urlencode }}">{{ slot.start.strftime('%H:%M') }}</a>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </article>
+  {% else %}
+  <p>В ближайшие 14 дней свободного времени нет.</p>
+  {% endfor %}
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+name: Check
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+      - uses: go-task/setup-task@v2
+        with:
+          version: "3.48.0"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: task install
+      - run: uv run --locked python -m playwright install --with-deps chromium
+      - run: task check
+      - run: task test-docker

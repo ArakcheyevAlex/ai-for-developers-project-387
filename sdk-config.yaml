@@ -1,0 +1,3 @@
+post_hooks:
+  - ruff check --isolated --no-cache --select F,I --fix-only .
+  - ruff format --isolated --no-cache .

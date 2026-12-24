@@ -1,0 +1,70 @@
+version: '3'
+
+tasks:
+  install:
+    cmds:
+      - uv sync --locked
+      - npm ci
+
+  generate:
+    cmds:
+      - uv run --locked python scripts/generate.py
+
+  check-generated:
+    cmds:
+      - uv run --locked python scripts/generate.py --check
+
+  check-catalog:
+    cmds:
+      - task: check-generated
+      - uv run --locked python -m pytest tests/test_catalog.py tests/test_app.py
+
+  test-unit:
+    cmds:
+      - uv run --locked python -m pytest tests/test_schedule.py
+
+  test-integration:
+    cmds:
+      - uv run --locked python -m pytest tests/test_catalog.py tests/test_app.py tests/test_slots.py tests/test_meeting_types.py tests/test_bookings.py
+
+  test-browser:
+    cmds:
+      - uv run --locked python -m pytest tests/browser
+
+  test-docker:
+    cmds:
+      - uv run --locked python -m pytest tests/docker_smoke.py
+
+  check-all:
+    cmds:
+      - task: check
+      - task: test-docker
+
+  dev:
+    cmds:
+      - uv run --locked uvicorn app.main:app --reload
+
+  lint:
+    cmds:
+      - uv run --locked ruff check .
+      - uv run --locked ruff format --check .
+
+  typecheck:
+    cmds:
+      - uv run --locked mypy
+
+  test:
+    cmds:
+      - uv run --locked python -m pytest
+
+  check:
+    cmds:
+      - task: check-generated
+      - task: lint
+      - task: typecheck
+      - task: test
+
+  fix:
+    cmds:
+      - uv run --locked ruff check --fix .
+      - uv run --locked ruff format .

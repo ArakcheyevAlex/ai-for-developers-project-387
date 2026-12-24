@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Управление типами встреч · {{ super() }}{% endblock %}
+{% block content %}
+<style>
+  .manage { align-items: start; }
+  .manage > section { flex: 1; min-width: 0; width: 100%; }
+  .manage h1 { font-size: 2.4rem; }
+  .manage label { display: block; margin: 1rem 0; font-weight: 600; }
+  .manage input, .manage textarea {
+    display: block; width: 100%; box-sizing: border-box; font: inherit; font-weight: 400;
+    padding: .6rem; border: 1px solid #8494b3; border-radius: .5rem;
+  }
+  .manage small { display: block; font-weight: 400; color: #495872; }
+  .manage [role="alert"], .manage .error { color: #a11b31; }
+  .manage button { font: inherit; font-weight: 650; border: none; cursor: pointer; }
+</style>
+<p><a href="/admin/bookings">Предстоящие встречи</a></p>
+<div class="hero manage">
+  <section>
+    <h1>Новый тип встречи</h1>
+    {% if message %}<p role="alert">{{ message }}</p>{% endif %}
+    <form method="post" action="/admin/meetings" hx-boost="true">
+      {% for key, title, hint in [
+        ("id", "Идентификатор", "От 1 до 64 символов, строчные латинские буквы, цифры и дефис"),
+        ("name", "Название", "До 100 символов"),
+        ("description", "Описание", "До 1000 символов"),
+        ("duration_minutes", "Длительность в минутах", "Целое число от 1 до 1440")
+      ] %}
+      <label for="{{ key }}">{{ title }}</label>
+      {% if key == "description" %}
+      <textarea required id="{{ key }}" name="{{ key }}" rows="3" aria-describedby="{{ key }}-hint">{{ values.get(key, '') }}</textarea>
+      {% else %}
+      <input required id="{{ key }}" name="{{ key }}" value="{{ values.get(key, '') }}"
+             aria-describedby="{{ key }}-hint" {% if key == "duration_minutes" %}type="number"{% endif %}>
+      {% endif %}
+      <small id="{{ key }}-hint">
+        {% if errors.get(key) %}<span class="error">{{ errors[key] }}.</span>{% endif %}
+        {{ hint }}
+      </small>
+      {% endfor %}
+      <button class="action" style="margin-top: 1.5rem">Создать тип встречи</button>
+    </form>
+  </section>
+  <section>
+    <h2>Опубликованные типы встреч</h2>
+    <a href="/meetings">Открыть каталог</a>
+    {% if items is none %}
+    <p role="alert">Не удалось загрузить каталог</p>
+    {% elif not items %}
+    <p>Пока нет типов встреч</p>
+    {% else %}
+    {% for item in items %}
+    <article>
+      <h3>{{ item.name }}</h3>
+      <small>{{ item.id }} · {{ item.duration_minutes }} мин</small>
+      <p>{{ item.description }}</p>
+    </article>
+    {% endfor %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

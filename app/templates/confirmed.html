@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Запись подтверждена · {{ super() }}{% endblock %}
+{% block content %}
+<section class="schedule">
+  <h1>Вы записаны на звонок</h1>
+  <h2>{{ booking.meeting_type_name }}</h2>
+  <p>{{ booking.start.strftime('%d.%m.%Y') }} · {{ booking.start.strftime('%H:%M') }}–{{ booking.end.strftime('%H:%M') }}<br>
+    Время московское (UTC+3)</p>
+  <a class="action" href="/meetings">К списку встреч</a>
+</section>
+{% endblock %}

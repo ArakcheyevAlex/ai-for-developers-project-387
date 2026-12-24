@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог типов встреч · {{ super() }}{% endblock %}
+{% block content %}
+<div class="hero">
+  <div>
+    <h1>Каталог типов встреч</h1>
+    {% if items is none %}
+    <p role="alert">Не удалось загрузить каталог</p>
+    <a class="action" href="{{ url_for('meetings') }}">Попробовать снова</a>
+    {% elif not items %}
+    <p>Пока нет доступных типов встреч</p>
+    <a class="action" href="{{ url_for('index') }}">На главную</a>
+    {% else %}
+    {% for item in items %}
+    <article>
+      <h2>{{ item.name }}</h2>
+      <p>{{ item.description }}</p>
+      <p>{{ item.duration_minutes }} мин</p>
+      <a class="action" href="/meetings/{{ item.id }}/slots">Выбрать время</a>
+    </article>
+    {% endfor %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

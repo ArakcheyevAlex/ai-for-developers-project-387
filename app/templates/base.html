@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ request.app.title }}{% endblock %}</title>
+    <script defer src="/static/htmx.min.js"></script>
+    <style>
+      body { margin: auto; max-width: 70rem; padding: 2rem 6vw 3rem;
+             color: #142342; font: 1.125rem/1.5 system-ui, sans-serif; }
+      header { display: flex; align-items: center; gap: .75rem; font-weight: 750; }
+      header::before { content: ""; width: 1.25rem; height: 1.1rem; border: 3px solid #2154da;
+                       border-top-width: 8px; border-radius: .35rem; transform: rotate(-8deg); }
+      .hero { display: flex; align-items: center; gap: 4%; margin: clamp(3rem, 9vh, 7rem) 0; }
+      svg { width: 39%; flex: none; }
+      h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4.5rem); letter-spacing: -.05em; line-height: 1.06; }
+      p, li { color: #495872; }
+      p { max-width: 31rem; margin: 1.5rem 0 2rem; }
+      .action { display: inline-block; padding: .95rem 1.5rem; border-radius: .85rem;
+                background: #2154da; color: white; font-weight: 650; text-decoration: none; }
+      .action:hover { background: #143ba6; }
+      article { border-top: 1px solid #dbe3f0; margin-top: 2rem; padding: 1rem 0;
+                overflow-wrap: anywhere; }
+      article p { margin: .75rem 0 1.25rem; }
+      .schedule { margin-top: 3rem; overflow-wrap: anywhere; }
+      .schedule h1 { margin-top: 1.5rem; }
+      .schedule article { margin-top: 1rem; }
+      .times { display: flex; flex-wrap: wrap; gap: .6rem; }
+      .schedule button { font: inherit; border: 0; cursor: pointer; border-radius: .6rem; }
+      #guest { display: grid; gap: .75rem; max-width: 24rem; }
+      #guest input { display: block; box-sizing: border-box; width: 100%; padding: .5rem;
+                     font: inherit; border-radius: .5rem; border: 1px solid #72809a; }
+      #guest button { padding: .8rem 1rem; font-weight: 650; }
+      .schedule [role="alert"] { color: #a02222; }
+      .times a, .times button { padding: .6rem 1rem; border-radius: .6rem; background: #e1edff;
+                 color: #143ba6; font-weight: 650; text-decoration: none; }
+      .times :is(a, button):is(:hover, :focus-visible) { background: #2154da; color: white; }
+      .action:focus-visible { outline: 3px solid #142342; outline-offset: 4px; }
+      ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+           border-top: 1px solid #dbe3f0; padding: 2rem 0 0; }
+      li { list-style-position: inside; font-size: 1rem; }
+      li::marker { color: #2154da; font-weight: 700; }
+      strong { color: #142342; font-size: 1.125rem; }
+      strong::after { content: ""; display: block; margin-bottom: .5rem; }
+      @media (max-width: 48rem) {
+        .hero { flex-direction: column; align-items: start; gap: 2rem; }
+        svg { width: min(80%, 18rem); align-self: center; }
+        ol { grid-template-columns: 1fr; gap: 1.5rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>{{ request.app.title }}</header>
+    <main>{% block content %}{% endblock %}</main>
+  </body>
+</html>
